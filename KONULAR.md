@@ -10,6 +10,7 @@ Kart: konu kartının yolu (`konular/<konu>/kart.md`); boşsa henüz kart yok.
 | Uygulama açılışı: UIWindow, AppDelegate / SceneDelegate, açılış sırası | 🔄 | 24 Kasım 2026 | [konular/app-launch/kart.md](konular/app-launch/kart.md) |
 | Swift temelleri: optionals, closures, enum, protocol, class/struct | ⬜ | | |
 | Para ve tarih: `Decimal`, `Calendar` | ⬜ | | |
+| `Decimal` ve `enum` (para birimi, periyot, `rawValue`) | 🔄 | | [konular/decimal-enum/kart.md](konular/decimal-enum/kart.md) |
 | Generics (generic network katmanı) | ⬜ | | |
 | Concurrency: async/await, `async let` / TaskGroup | ⬜ | | |
 | Concurrency: `actor`, Sendable, MainActor | ⬜ | | |

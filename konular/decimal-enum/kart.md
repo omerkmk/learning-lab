@@ -53,7 +53,18 @@ güncellemesi ister. API'nin gönderdiği bilinmeyen değer `nil` olur, kodun bu
 
 ## Projede nerede
 
-(Kod görevi 1'den sonra doldurulacak: `Subscription` modeli, `Currency` / `Period` enum'ları.)
+SubTrack Sprint 2, Görev 1 (PR #4, `616739e`):
+
+- `SubTrack/Models/Subscription.swift:13` `var amount: Decimal`: tutar `Decimal`, `Double` değil
+- `SubTrack/Models/Currency.swift:10-13` `enum Currency: String` + `case usd = "USD"`: `rawValue` = ISO
+  kodu, Frankfurter API'nin metinleriyle aynı
+- `SubTrack/Models/Currency.swift:15` `var symbol`: insan için ₺ / $ / € (makine için `rawValue`)
+- `SubTrack/Models/Period.swift:14` `var title` + `switch self`: davranış `enum`'un içinde
+- `SubTrackTests/SubscriptionTests.swift:18` `Decimal(string: "9.99")!`: tutar metinden oluşturuluyor
+- `SubTrackTests/CurrencyTests.swift:29` `Currency(rawValue: "XYZ") == nil`: bilinmeyen kod çökmez, `nil`
+
+Görevde öğrenilen: `rawValue` büyük/küçük harfe duyarlı tam eşleşme (`"Eur"` → `nil`); case adı
+(`.lira`) ile property adı (`symbol`) farklı şeyler.
 
 ## Mülakat sorusu ve benim cevabım
 
